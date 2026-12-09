@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $B_n=\\{0,1\\}^n$ index the computational basis of an $n$-qubit system. For a real energy function $E\\colon B_n\\to\\mathbb R$, let $H_P=\\operatorname{diag}(E(x))_{x\\in B_n}$.",
+      "id": "basis-and-diagonal-energies",
+      "lean_fragment": "StreifLeibQAOA.propagator (diagonal (fun x => (e x : ℂ))) γ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H_X=\\sum_{j=1}^n X_j$, where $X_j$ flips bit $j$.",
+      "id": "single-qubit-bit-flips",
+      "lean_fragment": "∑ i : Fin n,\n    Equiv.Perm.permMatrix ℂ\n      (Equiv.piCongrRight (Function.update (fun _ : Fin n => Equiv.refl Bool)\n        i Equiv.boolNot))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The level-one Quantum Approximate Optimization Algorithm (QAOA) produces the state\n$$\n|\\psi_{E,\\beta,\\gamma}\\rangle=e^{-i\\beta H_X}e^{-i\\gamma H_P}|+\\rangle^{\\otimes n},\n\\qquad |+\\rangle=\\frac{|0\\rangle+|1\\rangle}{\\sqrt{2}}.\n$$",
+      "id": "single-layer-state",
+      "lean_fragment": "noncomputable def StreifLeibQAOA.propagator {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (H : Matrix ι ι ℂ) (t : ℝ) : Matrix ι ι ℂ :=\n  letI : NormedAddCommGroup (Matrix ι ι ℂ) := Matrix.instL2OpNormedAddCommGroup\n  letI : NormedSpace ℂ (Matrix ι ι ℂ) := Matrix.instL2OpNormedSpace\n  letI : NormedRing (Matrix ι ι ℂ) := Matrix.instL2OpNormedRing\n  letI : NormedAlgebra ℂ (Matrix ι ι ℂ) := Matrix.instL2OpNormedAlgebra\n  NormedSpace.exp (t • ((-Complex.I) • H))\n\n/-- The product of the one-qubit plus states in the computational basis. -/\nnoncomputable def StreifLeibQAOA.plusState (n : ℕ) : (Fin n → Bool) → ℂ :=\n  fun _ => (((Real.sqrt 2)⁻¹ ^ n : ℝ) : ℂ)\n\n/-- The phase separator followed by the mixer, as in Eq. (2) at level one. -/\nnoncomputable def StreifLeibQAOA.state (n : ℕ) (e : (Fin n → Bool) → ℝ)\n    (β γ : ℝ) : (Fin n → Bool) → ℂ :=\n  StreifLeibQAOA.propagator (StreifLeibQAOA.mixer n) β *ᵥ\n    (StreifLeibQAOA.propagator (diagonal (fun x => (e x : ℂ))) γ *ᵥ\n      StreifLeibQAOA.plusState n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a target set $T\\subseteq B_n$, a genuine superposition on $T$ has $\\langle x|\\psi_{E,\\beta,\\gamma}\\rangle\\ne 0$ exactly when $x\\in T$.",
+      "id": "exact-computational-basis-support",
+      "lean_fragment": "def StreifLeibQAOA.HasExactSupport {n : ℕ} (ψ : (Fin n → Bool) → ℂ)\n    (t : Finset (Fin n → Bool)) : Prop :=\n  ∀ x, ψ x ≠ 0 ↔ x ∈ t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quantifiers range over $n\\in\\mathbb N$, arbitrary real diagonal energies $E\\colon B_n\\to\\mathbb R$, both angles in $\\mathbb R$, and all target sets $T\\subseteq B_n$. The only constraint on $T$ is $2<|T|<2^n$.",
+      "id": "universal-domains",
+      "lean_fragment": "∀ (n : ℕ) (e : (Fin n → Bool) → ℝ) (β γ : ℝ) (t : Finset (Fin n → Bool)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every $n$, $E$, and real $\\beta,\\gamma$, the output cannot be a genuine superposition on any $T$ with $2<|T|<2^n$?",
+      "id": "universal-exclusion",
+      "lean_fragment": "2 < t.card → t.card < 2 ^ n → ¬ StreifLeibQAOA.HasExactSupport (StreifLeibQAOA.state n e β γ) t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f6fb193a427eb923e6d1a5432878e3142e084db6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses universal exclusion with arbitrary real energies and angles, using a finite set of basis strings and an exact nonzero-amplitude equivalence. The pinned counterexample addresses its negation.",
+      "credit": "Michael Streif and Martin Leib state the exclusion in arXiv:2007.13563v1 (2020) and base the §VI argument on their four-angle conjecture. The cited TrureTuring theorem provides the three-qubit disproof.",
+      "motivation": "Determine whether one diagonal phase layer and one transverse-field mixing layer can prepare a state whose exact computational-basis support is strictly between two and the full dimension.",
+      "statement": "Let $B_n=\\{0,1\\}^n$ index the computational basis of an $n$-qubit system. For a real energy function $E\\colon B_n\\to\\mathbb R$, let $H_P=\\operatorname{diag}(E(x))_{x\\in B_n}$. Let $H_X=\\sum_{j=1}^n X_j$, where $X_j$ flips bit $j$. The level-one Quantum Approximate Optimization Algorithm (QAOA) produces the state\n$$\n|\\psi_{E,\\beta,\\gamma}\\rangle=e^{-i\\beta H_X}e^{-i\\gamma H_P}|+\\rangle^{\\otimes n},\n\\qquad |+\\rangle=\\frac{|0\\rangle+|1\\rangle}{\\sqrt{2}}.\n$$\n\nFor a target set $T\\subseteq B_n$, a genuine superposition on $T$ has $\\langle x|\\psi_{E,\\beta,\\gamma}\\rangle\\ne 0$ exactly when $x\\in T$. Is it true that for every $n$, $E$, and real $\\beta,\\gamma$, the output cannot be a genuine superposition on any $T$ with $2<|T|<2^n$?",
+      "title": "Streif–Leib’s intermediate-support question for the level-one Quantum Approximate Optimization Algorithm"
+    },
+    "zh": {
+      "contribution": "冻结目标用比特串有限集和振幅非零的双条件表达精确支撑，并对实值能谱与实角全称量化。固定上游反例证明其否定。",
+      "credit": "Michael Streif 与 Martin Leib 在 2020 年预印本 arXiv:2007.13563v1 中陈述排除命题，第 VI 节论证依赖四角猜想。三量子比特否证引用 TrureTuring 的固定声明。",
+      "motivation": "检验一次相位分离和一次横场混合能否制备精确计算基支撑严格介于二和全空间维数之间的量子态。",
+      "statement": "用 $B_n=\\{0,1\\}^n$ 标记 $n$ 个量子比特的计算基。给定实值能量函数 $E\\colon B_n\\to\\mathbb R$，令问题哈密顿量为 $H_P=\\operatorname{diag}(E(x))_{x\\in B_n}$。令混合哈密顿量为 $H_X=\\sum_{j=1}^n X_j$，其中 $X_j$ 翻转第 $j$ 位。一级量子近似优化算法（QAOA）的输出态为\n$$\n|\\psi_{E,\\beta,\\gamma}\\rangle=e^{-i\\beta H_X}e^{-i\\gamma H_P}|+\\rangle^{\\otimes n},\n\\qquad |+\\rangle=\\frac{|0\\rangle+|1\\rangle}{\\sqrt{2}}.\n$$\n\n若 $\\langle x|\\psi_{E,\\beta,\\gamma}\\rangle\\ne 0$ 当且仅当 $x\\in T$，就称该输出态是目标集合 $T\\subseteq B_n$ 上的真正叠加态。对任意 $n$、$E$ 和实数角度 $\\beta,\\gamma$，输出态是否都无法成为任何满足 $2<|T|<2^n$ 的 $T$ 上的真正叠加态？",
+      "title": "Streif–Leib 的一级量子近似优化算法中间维数支撑问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-185002-1C50-StreifLeibLevelOneQAOAIntermediateSupport",
+  "review_scope": {
+    "boundary_cases": "The strict bounds exclude cardinalities two and 2^n. At zero or one qubit the premises are impossible. Both layer times allow zero and give identity evolution there.",
+    "correspondence": {
+      "conclusion": "The frozen target rules out every exact intermediate support. The pinned TrureTuring result proves the negation of that universal proposition.",
+      "correspondence": "The basis is represented by Fin n → Bool, its diagonal evolution by a complex matrix exponential, and its target subsets by finsets. The decoded bilingual fields preserve the same layer order, exact support and bounds.",
+      "definitions": "Eq. (2) at level one gives the diagonal phase separator, the local Pauli-X sum and the initial product plus state. Eq. (3) with the §VI definition gives exact support on the target set.",
+      "hypotheses": "The spectrum is arbitrary and real on all basis strings, both angles are real, and target cardinality is strictly greater than two and strictly below the computational-basis dimension.",
+      "reviewer": "site-review-f7wLxCDRJVG_VNLh8PokD9Ri2N-K4NzRs-4wNJ-h2AA",
+      "scope": "The frozen claim corresponds to the unrestricted QAOA conclusion. The four-angle conjecture, its conditional exclusion argument and the IQP support question have their own positions in §§VI–VII.",
+      "source_statement": "The abstract and §I p. 2 state the unrestricted exclusion and §IX p. 9 restates it. The argument in §VI p. 7 assumes the conjecture following Eq. (28)."
+    },
+    "dependencies": "The target uses Mathlib finite Boolean functions, finsets and complex matrices with the operator-norm exponential. The disproof additionally imports the pinned TrureTuring declaration.",
+    "domains": "Natural n sets the basis dimension. Energies and angles are real, state amplitudes are complex, and target membership refers to a finite subset of the computational basis.",
+    "nonvacuity": "At two qubits a three-element target set satisfies the premises. The cited TrureTuring theorem takes three qubits and a four-element target set for the disproof.",
+    "preparer": "site-publication-f6fb193a427eb923e6d1a5432878e3142e084db6",
+    "reviewer": "site-review-f7wLxCDRJVG_VNLh8PokD9Ri2N-K4NzRs-4wNJ-h2AA",
+    "source_sha256": "24566f06685c95286c973735de8ece77b20e3cd6cd4da4059a35f2626a0ae4e6",
+    "target_digest": "50dfc9f28839d96f3e9e052d91174d97232ca7b9ddc7d40a6aed2ed8a7aa0f85"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael Streif",
+      "Martin Leib"
+    ],
+    "locator": "§VI, “More than two target states”, p. 7, opening paragraph and Eqs. (28)–(31). The unrestricted conclusion is stated in §I, p. 2, and restated in §IX, p. 9.",
+    "path": "README.md",
+    "prior_credit": "Streif and Leib state the intermediate-support exclusion in arXiv:2007.13563v1. Their §VI argument assumes the four-angle conjecture following Eq. (28). At 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5, TrureTuring’s D5.S3.Quantum.Dynamics.LevelOneQAOAGenuineSuperposition.result refutes the unrestricted exclusion by exhibiting exact support on four basis states with three qubits.",
+    "revision": "f6fb193a427eb923e6d1a5432878e3142e084db6",
+    "sha256": "24566f06685c95286c973735de8ece77b20e3cd6cd4da4059a35f2626a0ae4e6"
+  },
+  "source_digest": "24566f06685c95286c973735de8ece77b20e3cd6cd4da4059a35f2626a0ae4e6",
+  "sources": {
+    "README.md": {
+      "sha256": "24566f06685c95286c973735de8ece77b20e3cd6cd4da4059a35f2626a0ae4e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators Matrix.Norms.L2Operator\n\n/- The mixer, propagator and initial amplitudes follow the corresponding definitions\n   in TrureTuring at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. -/\n\n/-- The sum of the Pauli-X operators, one per qubit. -/\nnoncomputable def StreifLeibQAOA.mixer (n : ℕ) :\n    Matrix (Fin n → Bool) (Fin n → Bool) ℂ :=\n  ∑ i : Fin n,\n    Equiv.Perm.permMatrix ℂ\n      (Equiv.piCongrRight (Function.update (fun _ : Fin n => Equiv.refl Bool)\n        i Equiv.boolNot))\n\n/-- The Hamiltonian evolution `exp (-i t H)` in the matrix operator norm. -/\nnoncomputable def StreifLeibQAOA.propagator {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (H : Matrix ι ι ℂ) (t : ℝ) : Matrix ι ι ℂ :=\n  letI : NormedAddCommGroup (Matrix ι ι ℂ) := Matrix.instL2OpNormedAddCommGroup\n  letI : NormedSpace ℂ (Matrix ι ι ℂ) := Matrix.instL2OpNormedSpace\n  letI : NormedRing (Matrix ι ι ℂ) := Matrix.instL2OpNormedRing\n  letI : NormedAlgebra ℂ (Matrix ι ι ℂ) := Matrix.instL2OpNormedAlgebra\n  NormedSpace.exp (t • ((-Complex.I) • H))\n\n/-- The product of the one-qubit plus states in the computational basis. -/\nnoncomputable def StreifLeibQAOA.plusState (n : ℕ) : (Fin n → Bool) → ℂ :=\n  fun _ => (((Real.sqrt 2)⁻¹ ^ n : ℝ) : ℂ)\n\n/-- The phase separator followed by the mixer, as in Eq. (2) at level one. -/\nnoncomputable def StreifLeibQAOA.state (n : ℕ) (e : (Fin n → Bool) → ℝ)\n    (β γ : ℝ) : (Fin n → Bool) → ℂ :=\n  StreifLeibQAOA.propagator (StreifLeibQAOA.mixer n) β *ᵥ\n    (StreifLeibQAOA.propagator (diagonal (fun x => (e x : ℂ))) γ *ᵥ\n      StreifLeibQAOA.plusState n)\n\n/-- Genuine superposition means exact computational-basis support. -/\ndef StreifLeibQAOA.HasExactSupport {n : ℕ} (ψ : (Fin n → Bool) → ℂ)\n    (t : Finset (Fin n → Bool)) : Prop :=\n  ∀ x, ψ x ≠ 0 ↔ x ∈ t\n\n/-- The unrestricted exclusion of exact supports of intermediate size. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (e : (Fin n → Bool) → ℝ) (β γ : ℝ) (t : Finset (Fin n → Bool)),\n    2 < t.card → t.card < 2 ^ n → ¬ StreifLeibQAOA.HasExactSupport (StreifLeibQAOA.state n e β γ) t\n",
+    "state": "preparing",
+    "target_digest": "50dfc9f28839d96f3e9e052d91174d97232ca7b9ddc7d40a6aed2ed8a7aa0f85"
+  },
+  "target_id": "proposition"
+}

@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-185002-1C50-StreifLeibLevelOneQAOAIntermediateSupport",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $B_n=\\{0,1\\}^n$ index the computational basis of an $n$-qubit system. For a real energy function $E\\colon B_n\\to\\mathbb R$, let $H_P=\\operatorname{diag}(E(x))_{x\\in B_n}$. Let $H_X=\\sum_{j=1}^n X_j$, where $X_j$ flips bit $j$. The level-one Quantum Approximate Optimization Algorithm (QAOA) produces the state\n$$\n|\\psi_{E,\\beta,\\gamma}\\rangle=e^{-i\\beta H_X}e^{-i\\gamma H_P}|+\\rangle^{\\otimes n},\n\\qquad |+\\rangle=\\frac{|0\\rangle+|1\\rangle}{\\sqrt{2}}.\n$$\n\nFor a target set $T\\subseteq B_n$, a genuine superposition on $T$ has $\\langle x|\\psi_{E,\\beta,\\gamma}\\rangle\\ne 0$ exactly when $x\\in T$. Is it true that for every $n$, $E$, and real $\\beta,\\gamma$, the output cannot be a genuine superposition on any $T$ with $2<|T|<2^n$?",
+          "title": "Streif–Leib’s intermediate-support question for the level-one Quantum Approximate Optimization Algorithm",
+          "value": "The question asks whether a single phase-separation layer and a single transverse-field mixing layer can reach a state whose computational-basis support has an intermediate size."
+        },
+        "zh": {
+          "statement": "用 $B_n=\\{0,1\\}^n$ 标记 $n$ 个量子比特的计算基。给定实值能量函数 $E\\colon B_n\\to\\mathbb R$，令问题哈密顿量为 $H_P=\\operatorname{diag}(E(x))_{x\\in B_n}$。令混合哈密顿量为 $H_X=\\sum_{j=1}^n X_j$，其中 $X_j$ 翻转第 $j$ 位。一级量子近似优化算法（QAOA）的输出态为\n$$\n|\\psi_{E,\\beta,\\gamma}\\rangle=e^{-i\\beta H_X}e^{-i\\gamma H_P}|+\\rangle^{\\otimes n},\n\\qquad |+\\rangle=\\frac{|0\\rangle+|1\\rangle}{\\sqrt{2}}.\n$$\n\n若 $\\langle x|\\psi_{E,\\beta,\\gamma}\\rangle\\ne 0$ 当且仅当 $x\\in T$，就称该输出态是目标集合 $T\\subseteq B_n$ 上的真正叠加态。对任意 $n$、$E$ 和实数角度 $\\beta,\\gamma$，输出态是否都无法成为任何满足 $2<|T|<2^n$ 的 $T$ 上的真正叠加态？",
+          "title": "Streif–Leib 的一级量子近似优化算法中间维数支撑问题",
+          "value": "本题检验一次相位分离和一次横场混合所能制备的量子态，是否可以具有中间维数的计算基支撑。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michael Streif",
+          "Martin Leib"
+        ],
+        "locator": "§VI, “More than two target states”, p. 7, opening paragraph and Eqs. (28)–(31). The unrestricted conclusion is stated in §I, p. 2, and restated in §IX, p. 9.",
+        "path": "README.md",
+        "prior_credit": "Streif and Leib state the intermediate-support exclusion in arXiv:2007.13563v1. Their §VI argument assumes the four-angle conjecture following Eq. (28). At 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5, TrureTuring’s D5.S3.Quantum.Dynamics.LevelOneQAOAGenuineSuperposition.result refutes the unrestricted exclusion by exhibiting exact support on four basis states with three qubits.",
+        "revision": "f6fb193a427eb923e6d1a5432878e3142e084db6",
+        "sha256": "24566f06685c95286c973735de8ece77b20e3cd6cd4da4059a35f2626a0ae4e6"
+      },
+      "state": "preparing",
+      "target_digest": "50dfc9f28839d96f3e9e052d91174d97232ca7b9ddc7d40a6aed2ed8a7aa0f85"
+    }
+  }
 }

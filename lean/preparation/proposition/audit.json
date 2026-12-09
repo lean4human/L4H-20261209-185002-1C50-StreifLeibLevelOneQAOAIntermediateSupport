@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero qubits the basis contains the empty string and the diagonal is a one-by-one matrix.",
+      "clause": "basis-and-diagonal-energies",
+      "conclusion": "The diagonal matrix is H_P and generates the phase evolution of the starting state.",
+      "definitions": "Functions Fin n → Bool encode n-bit strings. The matrix diagonal casts each real e x to the corresponding complex diagonal entry.",
+      "dependencies": "Mathlib supplies finite Boolean functions, diagonal matrices and the inclusion of real scalars into the complex numbers.",
+      "hypotheses": "The real spectrum is arbitrary and the target set is independently chosen, as in the unrestricted source assertion.",
+      "nonvacuity": "For two qubits, every real assignment of energies to the four basis coordinates is admissible.",
+      "quantifiers": "For each natural number n, the energy parameter ranges over all real functions on the computational basis.",
+      "scope_and_credit": "Streif and Leib give the diagonal real spectrum in §III, pp. 2–3, and describe ground states there as a possible choice of target states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero qubits the sum is empty. For one qubit it contains a single bit-flip matrix.",
+      "clause": "single-qubit-bit-flips",
+      "conclusion": "The finite sum is the manuscript's transverse-field mixing Hamiltonian H_X.",
+      "definitions": "Function.update replaces one coordinate's identity equivalence with Boolean negation. Its permutation matrix is that qubit's Pauli X.",
+      "dependencies": "A single-coordinate bit flip is its own inverse, so the matrix implements that flip under either permutation-matrix orientation.",
+      "hypotheses": "The mixer is fixed by n and acts on the same computational basis for every spectrum and target set.",
+      "nonvacuity": "For one qubit, the summand exchanges the two basis states and yields the usual Pauli-X action.",
+      "quantifiers": "The mixer sums once for each i in Fin n, corresponding to the manuscript indices j from one through n.",
+      "scope_and_credit": "Streif and Leib define the local Pauli-X sum in §II, p. 2 immediately before Eq. (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero qubits the tensor-power convention gives the scalar amplitude one. A zero angle gives an identity layer.",
+      "clause": "single-layer-state",
+      "conclusion": "The nested multiplication applies the diagonal evolution at γ first and the mixer at β second, as in Eq. (2) with one layer.",
+      "definitions": "The matrix exponential acts on t times minus the imaginary unit times H. The initial vector has constant amplitude (1/√2)^n.",
+      "dependencies": "The L2 operator-norm instances support the complex matrix exponential. The nested matrix-vector products specify the layer order.",
+      "hypotheses": "Both times may have any sign or be zero, and both matrix exponentials are defined for these inputs.",
+      "nonvacuity": "At both angles zero the output is the uniform normalized product state, which has a nonzero amplitude at every basis string.",
+      "quantifiers": "For every n and energy function the two independent layer angles β and γ range over the real numbers.",
+      "scope_and_credit": "The level-one specialization and product of one-qubit plus states come from Streif and Leib §II, Eq. (2), p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predicate is defined for empty and full sets. The strict intermediate bounds exclude both choices from the antecedent.",
+      "clause": "exact-computational-basis-support",
+      "conclusion": "Every target coordinate is nonzero and every coordinate outside the target set is zero.",
+      "definitions": "The complex coordinate ψ x is the overlap with the basis vector x, and the finset denotes a subset of this basis.",
+      "dependencies": "Unit overlap in Eq. (3) excludes amplitudes off the subspace for the normalized circuit. Genuineness in §VI gives nonzero amplitude at each target.",
+      "hypotheses": "For each x, membership and the exact nonzero-amplitude test imply one another.",
+      "nonvacuity": "The pinned source records a three-qubit state having four supported coordinates and verifies the equivalence at all basis strings.",
+      "quantifiers": "The equivalence quantifies over every basis string, including the strings outside the target set.",
+      "scope_and_credit": "Streif and Leib give the genuine-superposition criterion in the §VI opening, p. 7, and the unit-overlap criterion in §III, Eq. (3), p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The antecedent is impossible at zero and one qubit, since there are at most two computational-basis states.",
+      "clause": "universal-domains",
+      "conclusion": "The binders capture the unrestricted domain on which the impossibility proposition is asserted.",
+      "definitions": "Finset represents an arbitrary subset of the finite Boolean-function basis and counts each selected string once.",
+      "dependencies": "Finite Boolean functions give 2^n basis elements, and the cardinality of a basis subset is the dimension of its span.",
+      "hypotheses": "The two strict cardinality conditions are the sole antecedents, with all spectra and real angles allowed.",
+      "nonvacuity": "A three-element subset at two qubits satisfies both bounds, so the cardinality premises have admissible instances.",
+      "quantifiers": "The universal binders cover n, every energy function, both real angles, and every finite set of n-bit strings.",
+      "scope_and_credit": "The unrestricted quantifiers track §I and §IX. The four angles in §VI are the hypothesis used by the conditional argument there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequalities exclude cardinality two and cardinality 2^n, including the boundary where these endpoints coincide.",
+      "clause": "universal-exclusion",
+      "conclusion": "The positive target is universal exclusion. An output with an admissible exact intermediate support establishes its negation.",
+      "definitions": "The bounds are on the natural-number cardinality of the finset and the upper endpoint is the full dimension of the computational basis.",
+      "dependencies": "The conclusion uses the audited circuit state and support predicate. Its only antecedents are the two strict cardinality conditions.",
+      "hypotheses": "The premises are precisely 2 < t.card and t.card < 2 ^ n. In particular both real angles remain unrestricted.",
+      "nonvacuity": "The pinned declaration uses three qubits and a four-element target set, so the two strict premises are 2 < 4 < 8.",
+      "quantifiers": "For every admissible combination of parameters, the proposition negates exact support whenever the two strict bounds hold.",
+      "scope_and_credit": "Streif and Leib assert the unrestricted exclusion in the abstract, §I and §IX. TrureTuring's fixed result theorem refutes that universal proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f46f0f87864c421fb66fd66c4970d052d3dd18cae9ff0d9076c85f1f6d230f8",
+  "repository": "lean4human/L4H-20261209-185002-1C50-StreifLeibLevelOneQAOAIntermediateSupport",
+  "reviewer_operation": "site-review-f7wLxCDRJVG_VNLh8PokD9Ri2N-K4NzRs-4wNJ-h2AA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the basis and energies, Pauli-X mixer, product initial state and layer order, exact nonvanishing support, universal domains and the exclusion with its strict bounds. This uses §II Eq. (2), §III Eqs. (3)–(7), and the §VI opening definition. The abstract, §I and §IX state the unrestricted assertion. §VI makes its argument conditional on the conjecture following Eq. (28). The decoded translations and frozen target preserve the same definitions, quantifiers and direction.",
+  "source_digest": "24566f06685c95286c973735de8ece77b20e3cd6cd4da4059a35f2626a0ae4e6",
+  "target_id": "proposition"
+}

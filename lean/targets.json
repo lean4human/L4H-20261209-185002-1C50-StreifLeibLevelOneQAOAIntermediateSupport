@@ -24,6 +24,30 @@
           "value": "本题检验一次相位分离和一次横场混合所能制备的量子态，是否可以具有中间维数的计算基支撑。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict bounds exclude cardinalities two and 2^n. At zero or one qubit the premises are impossible. Both layer times allow zero and give identity evolution there.",
+        "correspondence": {
+          "conclusion": "The frozen target rules out every exact intermediate support. The pinned TrureTuring result proves the negation of that universal proposition.",
+          "correspondence": "The basis is represented by Fin n → Bool, its diagonal evolution by a complex matrix exponential, and its target subsets by finsets. The decoded bilingual fields preserve the same layer order, exact support and bounds.",
+          "definitions": "Eq. (2) at level one gives the diagonal phase separator, the local Pauli-X sum and the initial product plus state. Eq. (3) with the §VI definition gives exact support on the target set.",
+          "hypotheses": "The spectrum is arbitrary and real on all basis strings, both angles are real, and target cardinality is strictly greater than two and strictly below the computational-basis dimension.",
+          "reviewer": "site-review-f7wLxCDRJVG_VNLh8PokD9Ri2N-K4NzRs-4wNJ-h2AA",
+          "scope": "The frozen claim corresponds to the unrestricted QAOA conclusion. The four-angle conjecture, its conditional exclusion argument and the IQP support question have their own positions in §§VI–VII.",
+          "source_statement": "The abstract and §I p. 2 state the unrestricted exclusion and §IX p. 9 restates it. The argument in §VI p. 7 assumes the conjecture following Eq. (28)."
+        },
+        "dependencies": "The target uses Mathlib finite Boolean functions, finsets and complex matrices with the operator-norm exponential. The disproof additionally imports the pinned TrureTuring declaration.",
+        "domains": "Natural n sets the basis dimension. Energies and angles are real, state amplitudes are complex, and target membership refers to a finite subset of the computational basis.",
+        "evidence": {
+          "audit_sha256": "f22e1829c836dfd0675bb5b9031ef42b3759752f26957d6311e82aaa7b327bcd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f46f0f87864c421fb66fd66c4970d052d3dd18cae9ff0d9076c85f1f6d230f8"
+        },
+        "nonvacuity": "At two qubits a three-element target set satisfies the premises. The cited TrureTuring theorem takes three qubits and a four-element target set for the disproof.",
+        "preparer": "site-publication-f6fb193a427eb923e6d1a5432878e3142e084db6",
+        "reviewer": "site-review-f7wLxCDRJVG_VNLh8PokD9Ri2N-K4NzRs-4wNJ-h2AA",
+        "source_sha256": "24566f06685c95286c973735de8ece77b20e3cd6cd4da4059a35f2626a0ae4e6",
+        "target_digest": "50dfc9f28839d96f3e9e052d91174d97232ca7b9ddc7d40a6aed2ed8a7aa0f85"
+      },
       "source": {
         "authors": [
           "Michael Streif",
@@ -35,7 +59,7 @@
         "revision": "f6fb193a427eb923e6d1a5432878e3142e084db6",
         "sha256": "24566f06685c95286c973735de8ece77b20e3cd6cd4da4059a35f2626a0ae4e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "50dfc9f28839d96f3e9e052d91174d97232ca7b9ddc7d40a6aed2ed8a7aa0f85"
     }
   }
